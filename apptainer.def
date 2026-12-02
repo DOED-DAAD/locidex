@@ -55,7 +55,7 @@ From: ubuntu:22.04
 
 %test
     set -eux
-    locidex --version
+    locidex --help
     blastn -version
     mafft --version
 
