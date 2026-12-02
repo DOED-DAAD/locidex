@@ -1,0 +1,37 @@
+name: Build Apptainer image
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Apptainer
+        uses: eWaterCycle/setup-apptainer@v2
+        with:
+          apptainer-version: 1.3.4
+
+      - name: Build image
+        run: |
+          sudo apptainer build locidex.sif Apptainer.def
+
+      - name: Smoke test image
+        run: |
+          apptainer run locidex.sif --help
+          apptainer exec locidex.sif blastn -version
+          apptainer exec locidex.sif mafft --version
+
+      - name: Upload image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: locidex-sif
+          path: locidex.sif
+          retention-days: 7
