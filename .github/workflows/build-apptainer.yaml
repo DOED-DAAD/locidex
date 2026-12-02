@@ -25,7 +25,7 @@ jobs:
 
       - name: Smoke test image
         run: |
-          apptainer run locidex.sif --help
+          apptainer exec locidex.sif locidex --help
           apptainer exec locidex.sif blastn -version
           apptainer exec locidex.sif mafft --version
 
